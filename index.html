@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subratam Creator Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100d1f;--p:#1a1630;--l:#332c56;--t:#f3f0ff;--m:#aca5cc;--a:#ff5d6c;--c:#4ee6d2;--y:#ffc857;color-scheme:dark}
+:root.light{--bg:#f6f5fc;--p:#fff;--l:#d8d4ec;--t:#17132b;--m:#575075;--a:#c9243a;--c:#08796d;--y:#8a5b00;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.55 system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,8vw,6rem);font-weight:800}h2{font-size:clamp(1.8rem,4vw,3rem)}a{color:var(--c)}
+header{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:10px 4vw;background:var(--bg);border-bottom:1px solid var(--l)}
+header b{font-size:1.2rem;margin-right:auto}nav{display:flex;gap:14px}nav a{color:var(--t);text-decoration:none;font-size:.9rem}
+button,.b,input,select,textarea{font:inherit;border-radius:10px;border:1px solid var(--l);padding:9px 14px;background:var(--p);color:var(--t)}
+button,.b{cursor:pointer}button:disabled{opacity:.5;cursor:default}.go{background:var(--a);border-color:var(--a);color:#fff;font-weight:700;text-decoration:none}
+:root:not(.light) .go{color:#19040a}:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+input,select,textarea{width:100%;margin:4px 0}#menu{display:none}
+.hero{position:relative;min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 6vw;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}.hero>div{position:relative;max-width:900px}
+.track{position:relative;height:44px;margin-top:40px;border:1px solid var(--l);border-radius:8px;background:repeating-linear-gradient(90deg,var(--c) 0 90px,var(--p) 90px 96px,var(--a) 96px 250px,var(--p) 250px 256px,var(--y) 256px 300px,var(--p) 300px 306px)}
+.track i{position:absolute;top:-8px;bottom:-8px;width:3px;background:var(--t);animation:ph 9s linear infinite}@keyframes ph{from{left:0}to{left:100%}}
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--l);padding:12px}.mq span{display:inline-block;animation:mq 22s linear infinite;font-weight:700}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:70px 6vw;max-width:1300px;margin:auto}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.k{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:20px}.best{border:2px solid var(--y)}.tag{color:var(--y);font-weight:700}
+.big{font-size:2.2rem;display:block}.m{color:var(--m)}pre{white-space:pre-wrap;font:.9rem/1.5 system-ui;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}label{display:block}
+.thumb{height:90px;border-radius:10px;background:linear-gradient(120deg,var(--a),var(--y),var(--c));background-size:200%;animation:sh 6s ease infinite alternate;margin-bottom:12px}@keyframes sh{to{background-position:100%}}
+.rv{opacity:0;transform:translateY(24px);transition:.6s}.rv.on{opacity:1;transform:none}
+dialog{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:16px;width:min(420px,92vw)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--t);color:var(--bg);padding:10px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:30;max-width:92vw}#toast.on{opacity:1}
+#hits{position:absolute;top:100%;right:4vw;display:grid;max-height:60vh;overflow:auto;background:var(--p)}
+footer{padding:40px 6vw;border-top:1px solid var(--l)}
+@media(max-width:980px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--p);padding:16px;flex-direction:column}nav.on{display:flex}#q{display:none}#q.on{display:block;position:absolute;top:100%;left:0;margin:0;z-index:2}header{flex-wrap:nowrap;gap:6px}header b{font-size:1rem}header button{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><b>Subratam</b><nav id="nav"></nav><input id="q" type="search" placeholder="Search the studio" aria-label="Search" style="width:190px"><button id="sb" aria-label="Open search">🔍</button><button data-a="hist" aria-label="Credit balance and history">⚡<span id="bal"></span></button><button data-a="theme" aria-label="Toggle theme">◐</button><button id="menu" aria-label="Menu">☰</button><div id="hits"></div></header>
+<main>
+<div class="hero"><canvas id="cv" aria-hidden="true"></canvas><div><h1>Make the next one your best upload.</h1><p class="m">Subratam’s creator studio: AI-style tools, free assets, skills, documents and editing help. You get 100 free credits every day.</p><div class="row"><a class="b go" href="#tools">Open the tools</a><a class="b" href="#editing">Book an edit</a></div><div class="track" aria-hidden="true"><i></i></div></div></div>
+<div class="mq" aria-hidden="true"><span id="mq"></span></div>
+<section id="tools"><h2>AI Tools Studio</h2><p class="m">Demo tools built on smart templates, running in your browser. Each run costs credits.</p><div class="g" id="tg"></div></section>
+<section id="credits"><h2>Buy credits</h2><p class="m">Demo checkout only. No real payment is taken.</p><div class="g" id="plans"></div></section>
+<section id="assets"><h2>Free assets</h2><div class="row" id="filters"></div><input id="aq" type="search" placeholder="Filter assets" aria-label="Filter assets"><div class="g" id="ag"></div></section>
+<section id="skills"><h2>Free skills</h2><div class="g" id="sg"></div></section>
+<section id="docs"><h2>Free documents</h2><div class="g" id="dg"></div></section>
+<section id="editing"><h2>Editing service</h2><p class="m">Indicative starting prices. The cards show style concepts, not past client work.</p><div class="g" id="eg"></div>
+<form id="book" class="k" style="margin-top:16px"><h3>Request an edit</h3><label>Your name<input name="name" required></label><label>Service<select name="service" id="svc"></select></label><label>Footage link<input name="link" type="url" required placeholder="https://"></label><label>Notes<textarea name="notes" rows="3"></textarea></label><button class="go">Save request</button><pre id="orders"></pre></form></section>
+<section id="earn"><h2>Earn</h2><p class="m">A demo of the earning system. Rupee figures are simulated and cannot be withdrawn.</p><div class="g">
+<div class="k"><h3>Dashboard</h3><div id="dash"></div></div>
+<div class="k"><h3>Daily check-in</h3><p>Claim 10 credits once a day.</p><button class="go" data-a="check">Check in</button></div>
+<div class="k"><h3>Tasks</h3><div id="tasks"></div></div>
+<div class="k"><h3>Refer a friend</h3><p id="ref"></p><div class="row"><button data-a="gen">Get my link</button><button data-a="copy">Copy link</button><button data-a="friend">Simulate a signup</button></div></div>
+<div class="k"><h3>Affiliate</h3><p>Planned rate: 20% of credit sales you send.</p><div class="row"><button data-a="aff">Copy affiliate link</button><button data-a="sale">Simulate a ₹199 sale</button></div></div>
+<div class="k"><h3>Sell your assets</h3><form id="sell"><input name="t" required placeholder="Asset name" aria-label="Asset name"><input name="p" type="number" min="10" required placeholder="Price in ₹" aria-label="Price in rupees"><button>List asset</button></form><div id="listed"></div></div></div></section>
+<section id="love"><h2>What creators might say</h2><p class="m">Sample placeholders. Replace with real feedback before launch.</p><div class="g" id="tm"></div></section>
+<section id="faq"><h2>Questions</h2><div id="fq"></div></section>
+<section><h2>Newsletter</h2><form id="news" class="row"><input type="email" required placeholder="you@example.com" aria-label="Email" style="max-width:320px"><button class="go">Subscribe</button></form><p class="m">Saved only on this device until a mail service is connected.</p></section>
+</main><footer>© 2026 Subratam Creator Studio. <a href="#tools">Tools</a>, <a href="#assets">assets</a>, <a href="#editing">editing</a>. <button data-a="reset">Reset my demo data</button></footer>
+<dialog id="dlg"><div id="dc"></div><div class="row"><button data-a="close">Close</button></div></dialog><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),pick=a=>a[Math.random()*a.length|0],day=()=>new Date().toLocaleDateString('en-CA');
+const fresh={day:'',free:100,extra:0,log:[],done:{},les:{},orders:[],listed:[],ref:'',refs:0,cash:0,light:0,mail:''};let S={...fresh};
+try{S={...fresh,...JSON.parse(localStorage.getItem('sub')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('sub',JSON.stringify(S))}catch(e){}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',2600)}
+function log(n,w){S.log.unshift(`${new Date().toLocaleString()}  ${n>0?'+':''}${n}  ${w}`);S.log.length=Math.min(S.log.length,50)}
+function roll(){if(S.day!==day()){S.day=day();S.free=100;S.done={};log(100,'Daily free credits (reset)')}}
+function add(n,w){roll();S.extra+=n;log(n,w);draw();toast(`+${n} credits: ${w}`)}
+function spend(n,w){roll();if(S.free+S.extra<n){modal(`<h3>Not enough credits</h3><p>This needs ${n}. Check in, do a task or add a demo pack.</p><a class="b go" href="#credits" data-a="close">See plans</a>`);return 0}const f=Math.min(n,S.free);S.free-=f;S.extra-=n-f;log(-n,w);draw();if(S.free+S.extra<20)toast('Low balance: under 20 credits left');return 1}
+function modal(h){$('#dc').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal()}
+function dl(name,data,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Downloading '+name)}
+function copy(t){const fail=()=>modal(`<h3>Copy this link</h3><input readonly value="${esc(t)}">`);navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Copied'),fail):fail()}
+
+const tools=[
+['Title and hook generator',5,'Topic',t=>[`I tried ${t} for 7 days. Here is what changed`,`Stop doing ${t} like this`,`${t}: the 3 mistakes beginners make`,`Nobody tells you this about ${t}`,`Hook: “If ${t} feels hard, watch the next 20 seconds.”`].join('\n')],
+['Script generator',10,'Video topic',t=>`HOOK (0-3s): “${pick(['You are overthinking','Here is the shortcut to','Before you try'])} ${t}.”\nPROBLEM: Show what goes wrong with ${t}.\nSTEP 1: Pick one clear goal.\nSTEP 2: Demonstrate it on screen.\nSTEP 3: Show the before and after.\nCTA: “Follow for part two.”`],
+['Caption and hashtags',3,'Post topic',t=>{const h=t.replace(/[^\p{L}\p{M}\p{N}]/gu,'');return `${pick(['Saving this for later?','My honest take.','Try this today.'])} ${t}, made simple. Which part do you want next?\n\n#${h} #${h}Tips #contentcreator #reels #creatorsofindia`}],
+['Thumbnail ideas',5,'Video topic',t=>`1. Surprised face left, “${t}?!” in 3 words max, yellow on dark.\n2. Before and after split with a bold arrow.\n3. One giant object tied to ${t}, red circle, text “${pick(['Don’t','Finally','Worth it?'])}”.`],
+['Voiceover script',8,'Subject',t=>`[warm] Ever wondered about ${t}?\n[pause]\n[steady] In the next thirty seconds, you will see where to start.\n[lift] First, keep it small. Then, repeat what works.\n[smile] That is ${t}. See you in the next one.`],
+['Image prompt generator',4,'Subject',t=>`${t}, ${pick(['cinematic rim light','soft window light','neon studio glow'])}, ${pick(['35mm lens','85mm portrait lens','top-down view'])}, shallow depth of field, rich color, space for headline text, 16:9, high detail`]];
+const plans=[[50,100],[99,220],[199,500],[499,1400]];
+const rnd=()=>Math.random()*2-1;
+function wav(k){const r=8000,n=r/2,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt()));w(0,'RIFF');b.setUint32(4,36+n*2,1);w(8,'WAVEfmt ');b.setUint32(16,16,1);b.setUint16(20,1,1);b.setUint16(22,1,1);b.setUint32(24,r,1);b.setUint32(28,r*2,1);b.setUint16(32,2,1);b.setUint16(34,16,1);w(36,'data');b.setUint32(40,n*2,1);for(let i=0;i<n;i++){const x=i/n,v=k=='whoosh'?rnd()*Math.sin(Math.PI*x):k=='pop'?Math.sin(i*(.6-x*.4))*Math.exp(-x*14):Math.sin(i*1.2)*Math.exp(-x*6);b.setInt16(44+i*2,v*20000,1)}return b.buffer}
+function cube(r,g,b){let s='LUT_3D_SIZE 9\n';for(let z=0;z<9;z++)for(let y=0;y<9;y++)for(let x=0;x<9;x++)s+=[x/8*r,y/8*g,z/8*b].map(v=>Math.min(1,v).toFixed(4)).join(' ')+'\n';return s}
+const svg=b=>`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">${b}</svg>`;
+const assets=[
+['Overlays','Viewfinder overlay','viewfinder.svg',()=>svg('<path d="M40 160V40H160M1120 40H1240V160M1240 560V680H1120M160 680H40V560" fill="none" stroke="#fff" stroke-width="8"/><circle cx="90" cy="90" r="14" fill="red"/>')],
+['Overlays','Lower third','lower-third.svg',()=>svg('<rect x="60" y="560" width="560" height="100" rx="12" fill="#ff5d6c"/><text x="90" y="625" font-size="48" fill="#fff" font-family="sans-serif">Your name</text>')],
+['LUTs','Warm LUT (.cube)','warm.cube',()=>cube(1.08,1,.88)],['LUTs','Cool LUT (.cube)','cool.cube',()=>cube(.9,1,1.1)],
+['Sound effects','Whoosh','whoosh.wav',()=>wav('whoosh')],['Sound effects','Pop','pop.wav',()=>wav('pop')],['Sound effects','Ding','ding.wav',()=>wav('ding')],
+['Thumbnails','Bold split template','split.svg',()=>svg('<rect width="1280" height="720" fill="#17132b"/><path d="M760 0H1280V720H620Z" fill="#ffc857"/><text x="60" y="330" font-size="120" font-weight="900" fill="#fff" font-family="sans-serif">BIG IDEA</text>')],
+['Fonts','Free fonts list','fonts.txt',()=>'Free on Google Fonts (check each license):\nBricolage Grotesque\nAnton\nPoppins\nBebas Neue\nHind Siliguri']];
+const skills=[['Video editing',['Cut dead air','Use J and L cuts','Balance audio','Export for platform']],['Motion graphics',['Keyframes and easing','Animate a title','Make a lower third']],['AI tools',['Write a clear prompt','Fact-check output','Add your own voice','Disclose AI where required']],['Thumbnail design',['One focal point','Three words or fewer','Test at phone size']],['Growth',['Define your viewer','Post on a schedule','Review retention','Collaborate once a month']]];
+const docs=[['Content calendar','calendar.csv','Day,Format,Topic,Hook,Status\nMon,Reel,,,\nWed,Short,,,\nFri,Long video,,,\nSun,Community post,,,'],['Script template','script.txt','Title:\nViewer:\nHook (0-3s):\nPromise:\nPoint 1:\nPoint 2:\nPoint 3:\nCall to action:'],['Brand deal rate card','rate-card.txt','Creator:\nFollowers / average views:\n1 Reel: ₹____\n1 YouTube integration: ₹____\nStory set: ₹____\nUsage rights: ____ days, ₹____\nPayment terms: 50% advance'],['Invoice template','invoice.txt','INVOICE No:\nDate:\nFrom:\nBill to:\nItem | Qty | Rate | Amount\n\nTotal: ₹\nUPI ID:\nDue date:'],['Upload checklist','checklist.txt','[ ] Hook in first 3 seconds\n[ ] Captions checked\n[ ] Audio level checked\n[ ] Thumbnail readable on phone\n[ ] Sponsorship disclosed']];
+const svcs=[['Reels and Shorts editing','₹499 per video','Fast cuts, captions, beat sync'],['YouTube long-form','₹1,999 per video','Story edit, color, sound mix'],['Motion graphics','₹1,499 per scene','Titles, explainers, logo motion'],['Thumbnails','₹299 each','Two layout options']];
+const tasks=[['watch','Watch a 10-second tip',8],['cal','Download any free document',5],['run','Run any AI tool',5]];
+const faqs=[['Are the AI tools real AI?','Not yet. They use templates in your browser. A backend can connect a real model.'],['When do credits reset?','Free credits return to 100 at your local midnight. Unused free credits do not carry over. Bought and earned credits stay.'],['Can I pay or withdraw money?','No. Payments, sales and earnings here are demonstrations.'],['Where is my data?','In this browser only. Clearing site data removes it.']];
+
+$('#nav').innerHTML=['tools','credits','assets','skills','docs','editing','earn','faq'].map(x=>`<a href="#${x}">${x=='faq'?'FAQ':x[0].toUpperCase()+x.slice(1)}</a>`).join('');
+$('#mq').textContent='Scripts ✦ Hooks ✦ Thumbnails ✦ LUTs ✦ Sound effects ✦ Editing ✦ '.repeat(8);
+$('#tg').innerHTML=tools.map((t,i)=>`<div class="k" id="t${i}"><h3>${t[0]}</h3><input id="i${i}" aria-label="${t[2]}" placeholder="${t[2]}" maxlength="100"><button class="go" data-a="tool" data-i="${i}">Generate (${t[1]} credits)</button><pre id="o${i}" aria-live="polite"></pre><button data-a="cp" data-i="${i}" hidden>Copy result</button></div>`).join('');
+$('#plans').innerHTML=plans.map((p,i)=>`<div class="k ${i==3?'best':''}">${i==3?'<span class="tag">Best value</span>':''}<span class="big">₹${p[0]}</span><p>${p[1]} credits</p><button class="go" data-a="buy" data-i="${i}">Choose pack</button></div>`).join('');
+let cat='All';function drawAssets(){const q=$('#aq').value.toLowerCase();$('#ag').innerHTML=assets.map((a,i)=>(cat=='All'||a[0]==cat)&&(a[0]+a[1]).toLowerCase().includes(q)?`<div class="k" id="a${i}"><h3>${a[1]}</h3><p class="m">${a[0]}</p><button data-a="asset" data-i="${i}">Download</button></div>`:'').join('')||'<p>No matches. Try another word or choose All.</p>';$('#filters').innerHTML=['All',...new Set(assets.map(a=>a[0]))].map(c=>`<button data-a="cat" data-i="${c}" class="${c==cat?'go':''}">${c}</button>`).join('')}
+$('#sg').innerHTML=skills.map((s,i)=>`<div class="k" id="s${i}"><h3>${s[0]}</h3>${s[1].map((l,j)=>`<label><input type="checkbox" style="width:auto" data-l="${i}-${j}" ${S.les[i+'-'+j]?'checked':''}> ${l}</label>`).join('')}<progress id="p${i}" max="${s[1].length}" style="width:100%"></progress></div>`).join('');
+const prog=()=>skills.forEach((s,i)=>$('#p'+i).value=s[1].filter((_,j)=>S.les[i+'-'+j]).length);
+$('#dg').innerHTML=docs.map((d,i)=>`<div class="k" id="d${i}"><h3>${d[0]}</h3><div class="row"><button data-a="view" data-i="${i}">View</button><button data-a="doc" data-i="${i}">Download</button></div></div>`).join('');
+$('#eg').innerHTML=svcs.map((s,i)=>`<div class="k" id="e${i}"><div class="thumb"></div><h3>${s[0]}</h3><p>${s[2]}</p><p class="tag">From ${s[1]}</p><button data-a="pick" data-i="${i}">Book this</button></div>`).join('');
+$('#svc').innerHTML=svcs.map(s=>`<option>${s[0]}</option>`).join('');
+$('#tm').innerHTML=[['“The hook tool got me past a blank page.”','Sample: short-video creator'],['“I keep the invoice template for every brand deal.”','Sample: lifestyle vlogger'],['“The checklists make practice easy to track.”','Sample: student editor']].map(t=>`<div class="k"><p>${t[0]}</p><p class="m">${t[1]}</p></div>`).join('');
+$('#fq').innerHTML=faqs.map(f=>`<details class="k"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+const link=k=>location.href.split(/[?#]/)[0]+`?${k}=${S.ref}`,code=()=>{S.ref=S.ref||'SUB'+Math.random().toString(36).slice(2,7).toUpperCase()};
+function draw(){roll();$('#bal').textContent=' '+(S.free+S.extra);$('#dash').innerHTML=`<span class="big">₹${S.cash.toFixed(2)}</span><p>Simulated earnings<br>${S.free} free + ${S.extra} bonus or bought credits<br>${S.refs} demo referrals</p>`;
+$('#ref').textContent=S.ref?`Code ${S.ref}: ${link('ref')}`:'Create your code to share.';
+$('#tasks').innerHTML=tasks.map(([k,n,c])=>{const st=S.done['c'+k];return `<div class="row"><span>${n} (+${c})</span><button data-a="task" data-i="${k}" ${st?'disabled':''}>${st?'Claimed':S.done[k]?'Claim':k=='watch'?'Start':'Go'}</button></div>`}).join('');
+$('[data-a=check]').disabled=!!S.done.check;
+$('#orders').textContent=S.orders.map(o=>`Saved ${o.id}: ${o.service} for ${o.name}\n${o.link}\n${o.notes}`).join('\n\n');
+$('#listed').innerHTML=S.listed.map((x,i)=>`<div class="row"><span>${esc(x.t)}, ₹${+x.p}</span><button data-a="sold" data-i="${i}">Simulate sale</button></div>`).join('');save()}
+const acts={
+tool(i){const v=$('#i'+i).value.trim();if(!v)return toast('Type a topic first');if(!spend(tools[i][1],tools[i][0]))return;$('#o'+i).textContent=tools[i][3](v);$(`[data-a=cp][data-i="${i}"]`).hidden=false;S.done.run=1;draw()},
+cp:i=>copy($('#o'+i).textContent),
+buy(i){const p=plans[i];modal(`<h3>Demo checkout</h3><p>₹${p[0]} for ${p[1]} credits.</p><p class="tag">No real payment is taken. Connect Razorpay or UPI with a server before selling credits.</p><button class="go" data-a="pay" data-i="${i}">Add demo credits</button>`)},
+pay(i){$('#dlg').close();add(plans[i][1],'Demo pack, no payment')},
+hist(){draw();modal(`<h3>Balance: ${S.free+S.extra} credits</h3><pre>${esc(S.log.join('\n'))}</pre>`)},
+close(){$('#dlg').close()},
+theme(){S.light=!S.light;document.documentElement.classList.toggle('light',S.light);save()},
+cat(c){cat=c;drawAssets()},
+asset(i){const a=assets[i];dl(a[2],a[3](),a[2].endsWith('svg')?'image/svg+xml':a[2].endsWith('wav')?'audio/wav':'text/plain')},
+view(i){modal(`<h3>${docs[i][0]}</h3><pre>${docs[i][2]}</pre><button class="go" data-a="doc" data-i="${i}">Download</button>`)},
+doc(i){dl(docs[i][1],'\ufeff'+docs[i][2]);S.done.cal=1;draw()},
+pick(i){$('#svc').selectedIndex=i;$('#book').scrollIntoView();$('#book input').focus({preventScroll:true})},
+check(){if(!S.done.check){S.done.check=1;add(10,'Daily check-in')}},
+task(k){const t=tasks.find(x=>x[0]==k);if(S.done['c'+k])return;if(S.done[k]){S.done['c'+k]=1;return add(t[2],t[1])}if(k!='watch'){$(k=='run'?'#tools':'#docs').scrollIntoView();return}
+let n=10;modal('<h3>Quick tip</h3><p>Open on the result, then show how you got there. Keep this window open.</p><p id="cd">10s left</p>');const iv=setInterval(()=>{if(!$('#dlg').open||!$('#cd'))return clearInterval(iv);$('#cd').textContent=--n+'s left';if(!n){clearInterval(iv);S.done.watch=1;draw();$('#cd').textContent='Done. Close and claim your credits.'}},1000)},
+gen(){code();draw();toast('Referral code ready')},
+copy(){code();draw();copy(link('ref'))},
+friend(){if(S.done.friend)return toast('One demo signup per day');code();S.done.friend=1;S.refs++;add(20,'Demo referral')},
+aff(){code();draw();copy(link('aff'))},
+sale(){S.cash+=39.8;draw();toast('Simulated commission: ₹39.80')},
+sold(i){S.cash+=S.listed[i].p*.8;draw();toast('Simulated sale, 80% share added')},
+reset(){modal('<h3>Reset demo data?</h3><p>This clears credits, progress and saved requests.</p><button class="go" data-a="wipe">Yes, reset</button>')},
+wipe(){try{localStorage.removeItem('sub')}catch(e){}S={...fresh,log:[],done:{},les:{},orders:[],listed:[]};$$('form').forEach(f=>f.reset());$$('[data-l]').forEach(c=>c.checked=false);$$('[id^=o]').forEach(o=>{if(/^o\d/.test(o.id))o.textContent=''});document.documentElement.className='';$('#dlg').close();prog();draw();toast('Demo data reset')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a](b.dataset.i);if(e.target.closest('nav a'))$('#nav').classList.remove('on');if(e.target.closest('#hits a')){$('#hits').innerHTML='';$('#q').value='';$('#q').classList.remove('on')}});
+document.addEventListener('change',e=>{const k=e.target.dataset.l;if(k){S.les[k]=e.target.checked;save();prog();toast('Progress saved')}});
+$('#menu').onclick=()=>$('#nav').classList.toggle('on');$('#sb').onclick=()=>{$('#q').classList.toggle('on');$('#q').focus()};$('#aq').oninput=drawAssets;
+$('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(q){cat='All';$('#aq').value='';drawAssets()}$('#hits').innerHTML=q?$$('.g>[id],#faq details').map((el,i)=>{if(!el.id)el.id='f'+i;const n=el.querySelector('h3,summary').textContent;return n.toLowerCase().includes(q)?`<a class="b" href="#${el.id}">${n}</a>`:''}).join('')||'<p class="b">No results</p>':''};
+$('#book').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));o.id='SR-'+Date.now().toString().slice(-6);S.orders.unshift(o);e.target.reset();draw();modal(`<h3>Request ${o.id} saved</h3><p>It is stored on this device only. Nothing was sent and nothing was charged.</p>`)};
+$('#sell').onsubmit=e=>{e.preventDefault();S.listed.push(Object.fromEntries(new FormData(e.target)));e.target.reset();draw();toast('Listed on this device')};
+$('#news').onsubmit=e=>{e.preventDefault();S.mail=e.target[0].value;save();e.target.reset();toast('Saved on this device')};
+document.documentElement.classList.toggle('light',!!S.light);drawAssets();prog();draw();
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('on')));$$('section h2').forEach(h=>{h.classList.add('rv');io.observe(h)});
+const cv=$('#cv'),x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H;const P=Array.from({length:60},()=>[Math.random(),Math.random(),rnd()/3000,rnd()/3000]);
+const size=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight};
+function frame(t=0){x.clearRect(0,0,W,H);['255,93,108','78,230,210','140,100,255'].forEach((c,i)=>{const a=t/4000+i*2,px=W*(.6+.3*Math.cos(a)),py=H*(.5+.35*Math.sin(a*1.3)),g=x.createRadialGradient(px,py,0,px,py,W*.4+100);g.addColorStop(0,`rgba(${c},.25)`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,W,H)});x.fillStyle='#8c82c8';P.forEach(p=>{p[0]=(p[0]+p[2]+1)%1;p[1]=(p[1]+p[3]+1)%1;x.fillRect(p[0]*W,p[1]*H,3,3)});if(!still)requestAnimationFrame(frame)}
+size();addEventListener('resize',()=>{size();if(still)frame()});frame();
+</script></body></html>
